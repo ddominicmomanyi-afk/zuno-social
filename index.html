@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZUNO - Connect. Share. Discover.</title>
+<style>
+:root {
+  --bg: #101010;
+  --card: #1d1d1d;
+  --gold: #d6ad55;
+  --white: #ffffff;
+  --soft: #aaa;
+  --line: #333;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 17px 20px;
+  background: #181818;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.logo {
+  color: var(--gold);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+header span { color: var(--soft); font-size: 13px; }
+main {
+  max-width: 620px;
+  margin: 22px auto;
+  padding: 0 14px 90px;
+}
+.welcome {
+  padding: 22px;
+  background: linear-gradient(135deg,#292319,#171717);
+  border: 1px solid #5d4928;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.welcome h2 { margin: 0 0 8px; }
+.welcome p { color: var(--soft); margin: 0; }
+.composer, .post {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 17px;
+  margin-bottom: 17px;
+}
+.composer textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+  background: #292929;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 13px;
+  font: inherit;
+  outline: none;
+}
+button {
+  background: var(--gold);
+  color: #111;
+  border: none;
+  padding: 11px 19px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.post-btn { margin-top: 12px; width: 100%; }
+.post-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 13px;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: #111;
+  font-weight: bold;
+}
+.username { font-weight: bold; }
+.time { color: var(--soft); font-size: 12px; margin-top: 4px; }
+.post p { line-height: 1.6; }
+.actions {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  gap: 20px;
+}
+.actions button {
+  background: transparent;
+  color: var(--soft);
+  padding: 5px;
+}
+.actions button.liked { color: var(--gold); }
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #181818;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 5px;
+  z-index: 10;
+}
+nav a {
+  text-decoration: none;
+  color: var(--soft);
+  font-size: 12px;
+  text-align: center;
+}
+nav a.active { color: var(--gold); }
+.empty { color: var(--soft); text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ZUNO.</div>
+  <span>Connect. Share. Discover.</span>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2>Welcome to ZUNO ✨</h2>
+    <p>Your world. Your people. Your stories.</p>
+  </section>
+
+  <section class="composer">
+    <h3>Create a post</h3>
+    <textarea id="postInput" placeholder="What's happening in your world?"></textarea>
+    <button class="post-btn" onclick="createPost()">Publish post</button>
+  </section>
+
+  <h3>Explore your feed</h3>
+  <div id="feed">
+    <article class="post">
+      <div class="post-top">
+        <div class="avatar">Z</div>
+        <div>
+          <div class="username">ZUNO Community</div>
+          <div class="time">Welcome post</div>
+        </div>
+      </div>
+      <p>Welcome to ZUNO! A new social world where everyone has a voice. Let's connect and grow together. 🖤✨</p>
+      <div class="actions">
+        <button onclick="likePost(this)">♡ Like</button>
+        <button onclick="alert('Comments coming soon!')">Comment</button>
+        <button onclick="sharePost(this)">Share</button>
+      </div>
+    </article>
+  </div>
+</main>
+
+<nav>
+  <a class="active" href="#">⌂<br>Home</a>
+  <a href="#feed">◉<br>Explore</a>
+  <a href="#" onclick="document.getElementById('postInput').focus()">＋<br>Post</a>
+  <a href="#" onclick="alert('Your profile is coming soon!')">◎<br>Profile</a>
+</nav>
+
+<script>
+function createPost() {
+  const input = document.getElementById('postInput');
+  const message = input.value.trim();
+  if (!message) {
+    alert('Write something first!');
+    return;
+  }
+
+  const post = document.createElement('article');
+  post.className = 'post';
+  post.innerHTML = `
+    <div class="post-top">
+      <div class="avatar">Z</div>
+      <div>
+        <div class="username">ZUNO Member</div>
+        <div class="time">Just now</div>
+      </div>
+    </div>
+    <p></p>
+    <div class="actions">
+      <button onclick="likePost(this)">♡ Like</button>
+      <button onclick="alert('Comments coming soon!')">Comment</button>
+      <button onclick="sharePost(this)">Share</button>
+    </div>
+  `;
+  post.querySelector('p').textContent = message;
+  document.getElementById('feed').prepend(post);
+  input.value = '';
+}
+function likePost(button) {
+  const liked = button.classList.toggle('liked');
+  button.textContent = liked ? '♥ Liked' : '♡ Like';
+}
+function sharePost(button) {
+  const post = button.closest('.post');
+  const content = post.querySelector('p').textContent;
+  if (navigator.share) {
+    navigator.share({title:'ZUNO', text:content}).catch(()=>{});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(content);
+    alert('Post copied!');
+  } else {
+    alert(content);
+  }
+}
+</script>
+
+</body>
+</html>
