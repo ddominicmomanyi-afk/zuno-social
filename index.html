@@ -4,229 +4,376 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZUNO - Connect. Share. Discover.</title>
+<title>ZUNO | Connect. Share. Discover.</title>
 <style>
 :root {
-  --bg: #101010;
-  --card: #1d1d1d;
-  --gold: #d6ad55;
-  --white: #ffffff;
-  --soft: #aaa;
-  --line: #333;
+  --bg:#101010;
+  --card:#1d1d1d;
+  --gold:#d6ad55;
+  --white:#fff;
+  --soft:#aaa;
+  --line:#353535;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--white);
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,sans-serif;
 }
-header {
-  padding: 17px 20px;
-  background: #181818;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 5;
+header{
+  position:sticky;top:0;z-index:5;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 20px;background:#181818;
+  border-bottom:1px solid var(--line);
 }
-.logo {
-  color: var(--gold);
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 3px;
+.logo{font-size:28px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+header small{color:var(--soft)}
+main{max-width:620px;margin:22px auto;padding:0 14px 90px}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:18px;margin-bottom:17px;
 }
-header span { color: var(--soft); font-size: 13px; }
-main {
-  max-width: 620px;
-  margin: 22px auto;
-  padding: 0 14px 90px;
+.welcome{
+  background:linear-gradient(135deg,#302719,#171717);
+  border-color:#5d4928;
 }
-.welcome {
-  padding: 22px;
-  background: linear-gradient(135deg,#292319,#171717);
-  border: 1px solid #5d4928;
-  border-radius: 16px;
-  margin-bottom: 20px;
+h2,h3{margin-top:0}
+p{color:var(--soft);line-height:1.5}
+input,textarea{
+  width:100%;padding:13px;margin:7px 0;
+  background:#292929;color:white;
+  border:1px solid #444;border-radius:9px;
+  font:inherit;
 }
-.welcome h2 { margin: 0 0 8px; }
-.welcome p { color: var(--soft); margin: 0; }
-.composer, .post {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 17px;
-  margin-bottom: 17px;
+textarea{min-height:90px;resize:vertical}
+button{
+  padding:11px 16px;border:0;border-radius:8px;
+  background:var(--gold);color:#111;font-weight:bold;
+  cursor:pointer;
 }
-.composer textarea {
-  width: 100%;
-  min-height: 90px;
-  resize: vertical;
-  background: #292929;
-  color: white;
-  border: 1px solid #444;
-  border-radius: 10px;
-  padding: 13px;
-  font: inherit;
-  outline: none;
+.secondary{background:#333;color:white}
+.full{width:100%;margin-top:8px}
+.hidden{display:none!important}
+#message{color:var(--gold);font-size:14px}
+.post-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--gold);color:#111;
+  display:grid;place-items:center;font-weight:bold;
 }
-button {
-  background: var(--gold);
-  color: #111;
-  border: none;
-  padding: 11px 19px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
+.username{font-weight:bold}
+.time{font-size:12px;color:var(--soft);margin-top:4px}
+.post-content{white-space:pre-wrap;color:white}
+.actions{
+  display:flex;gap:10px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:12px;
 }
-.post-btn { margin-top: 12px; width: 100%; }
-.post-top {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-bottom: 13px;
+.actions button{background:transparent;color:var(--soft);padding:6px}
+.actions button:hover{color:var(--gold)}
+.comment-line{font-size:14px;border-top:1px solid #333;padding-top:8px}
+nav{
+  position:fixed;bottom:0;left:0;width:100%;
+  display:flex;justify-content:space-around;
+  padding:13px 5px;background:#181818;
+  border-top:1px solid var(--line);z-index:6;
 }
-.avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--gold);
-  color: #111;
-  font-weight: bold;
-}
-.username { font-weight: bold; }
-.time { color: var(--soft); font-size: 12px; margin-top: 4px; }
-.post p { line-height: 1.6; }
-.actions {
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-  display: flex;
-  gap: 20px;
-}
-.actions button {
-  background: transparent;
-  color: var(--soft);
-  padding: 5px;
-}
-.actions button.liked { color: var(--gold); }
-nav {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  background: #181818;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-around;
-  padding: 13px 5px;
-  z-index: 10;
-}
-nav a {
-  text-decoration: none;
-  color: var(--soft);
-  font-size: 12px;
-  text-align: center;
-}
-nav a.active { color: var(--gold); }
-.empty { color: var(--soft); text-align: center; padding: 20px; }
+nav a{color:var(--soft);text-decoration:none;text-align:center;font-size:12px}
+nav a:first-child{color:var(--gold)}
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">ZUNO.</div>
-  <span>Connect. Share. Discover.</span>
+  <small>Connect. Share. Discover.</small>
 </header>
 
 <main>
-  <section class="welcome">
+  <section class="card welcome">
     <h2>Welcome to ZUNO ✨</h2>
     <p>Your world. Your people. Your stories.</p>
   </section>
 
-  <section class="composer">
-    <h3>Create a post</h3>
-    <textarea id="postInput" placeholder="What's happening in your world?"></textarea>
-    <button class="post-btn" onclick="createPost()">Publish post</button>
+  <section class="card" id="authBox">
+    <h3>Join ZUNO</h3>
+    <p>Create your account or log in.</p>
+    <input id="username" placeholder="Username (for new accounts)">
+    <input id="email" type="email" placeholder="Email address">
+    <input id="password" type="password" placeholder="Password">
+    <button class="full" onclick="signUp()">Create account</button>
+    <button class="full secondary" onclick="signIn()">Log in</button>
+    <p id="message"></p>
   </section>
 
-  <h3>Explore your feed</h3>
-  <div id="feed">
-    <article class="post">
-      <div class="post-top">
-        <div class="avatar">Z</div>
-        <div>
-          <div class="username">ZUNO Community</div>
-          <div class="time">Welcome post</div>
-        </div>
-      </div>
-      <p>Welcome to ZUNO! A new social world where everyone has a voice. Let's connect and grow together. 🖤✨</p>
-      <div class="actions">
-        <button onclick="likePost(this)">♡ Like</button>
-        <button onclick="alert('Comments coming soon!')">Comment</button>
-        <button onclick="sharePost(this)">Share</button>
-      </div>
-    </article>
-  </div>
+  <section class="card hidden" id="composer">
+    <h3>What's happening?</h3>
+    <textarea id="postInput" placeholder="Share something with the world..."></textarea>
+    <button class="full" onclick="createPost()">Publish post</button>
+    <button class="full secondary" onclick="signOut()">Log out</button>
+  </section>
+
+  <h3>Your ZUNO feed</h3>
+  <div id="feed"><p>Loading posts...</p></div>
 </main>
 
 <nav>
-  <a class="active" href="#">⌂<br>Home</a>
+  <a href="#">⌂<br>Home</a>
   <a href="#feed">◉<br>Explore</a>
-  <a href="#" onclick="document.getElementById('postInput').focus()">＋<br>Post</a>
-  <a href="#" onclick="alert('Your profile is coming soon!')">◎<br>Profile</a>
+  <a href="#composer">＋<br>Post</a>
+  <a href="#authBox">◎<br>Profile</a>
 </nav>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function createPost() {
-  const input = document.getElementById('postInput');
-  const message = input.value.trim();
-  if (!message) {
-    alert('Write something first!');
+const SUPABASE_URL = "https://uxnfkkyqowytlvegxrpo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_9XqyHdD9e0OZ_M6NQ_eSoQ_iXcfk2ps";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+
+function say(text){
+  document.getElementById("message").textContent = text;
+}
+
+function updateScreen(){
+  document.getElementById("authBox").classList.toggle("hidden",!!currentUser);
+  document.getElementById("composer").classList.toggle("hidden",!currentUser);
+}
+
+async function signUp(){
+  const username=document.getElementById("username").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+
+  if(!username || !email || password.length<6){
+    say("Enter a username, email and password of at least 6 characters.");
     return;
   }
 
-  const post = document.createElement('article');
-  post.className = 'post';
-  post.innerHTML = `
-    <div class="post-top">
-      <div class="avatar">Z</div>
-      <div>
-        <div class="username">ZUNO Member</div>
-        <div class="time">Just now</div>
-      </div>
-    </div>
-    <p></p>
-    <div class="actions">
-      <button onclick="likePost(this)">♡ Like</button>
-      <button onclick="alert('Comments coming soon!')">Comment</button>
-      <button onclick="sharePost(this)">Share</button>
-    </div>
-  `;
-  post.querySelector('p').textContent = message;
-  document.getElementById('feed').prepend(post);
-  input.value = '';
-}
-function likePost(button) {
-  const liked = button.classList.toggle('liked');
-  button.textContent = liked ? '♥ Liked' : '♡ Like';
-}
-function sharePost(button) {
-  const post = button.closest('.post');
-  const content = post.querySelector('p').textContent;
-  if (navigator.share) {
-    navigator.share({title:'ZUNO', text:content}).catch(()=>{});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(content);
-    alert('Post copied!');
-  } else {
-    alert(content);
+  const {data,error}=await db.auth.signUp({
+    email,
+    password,
+    options:{data:{username}}
+  });
+
+  if(error){say(error.message);return;}
+
+  if(data.session){
+    await loadUser();
+    say("Welcome to ZUNO!");
+  }else{
+    say("Check your email to confirm your account, then log in.");
   }
 }
-</script>
 
+async function signIn(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error){say(error.message);return;}
+
+  await loadUser();
+  say("Welcome back!");
+}
+
+async function signOut(){
+  const {error}=await db.auth.signOut();
+  if(error){alert(error.message);return;}
+  currentUser=null;
+  updateScreen();
+  await loadFeed();
+}
+
+async function loadUser(){
+  const {data,error}=await db.auth.getUser();
+  if(error){say(error.message);return;}
+
+  currentUser=data.user;
+  if(currentUser){
+    const username=currentUser.user_metadata.username ||
+      currentUser.email.split("@")[0];
+
+    const {error:profileError}=await db.from("profiles").upsert({
+      id:currentUser.id,
+      username:username,
+      display_name:username
+    },{onConflict:"id"});
+
+    if(profileError) console.error(profileError.message);
+  }
+
+  updateScreen();
+  await loadFeed();
+}
+
+async function createPost(){
+  if(!currentUser)return alert("Please log in first.");
+
+  const input=document.getElementById("postInput");
+  const content=input.value.trim();
+  if(!content)return alert("Write something first.");
+
+  const {error}=await db.from("posts").insert({
+    user_id:currentUser.id,
+    content:content
+  });
+
+  if(error){alert(error.message);return;}
+
+  input.value="";
+  await loadFeed();
+}
+
+async function loadFeed(){
+  const feed=document.getElementById("feed");
+  feed.replaceChildren();
+
+  const {data:posts,error}=await db.from("posts")
+    .select("*").order("created_at",{ascending:false});
+
+  if(error){
+    feed.textContent="Feed error: "+error.message;
+    return;
+  }
+
+  if(!posts.length){
+    const empty=document.createElement("p");
+    empty.textContent="No posts yet. Be the first to share!";
+    feed.append(empty);
+    return;
+  }
+
+  for(const post of posts){
+    const {data:profile}=await db.from("profiles")
+      .select("username").eq("id",post.user_id).maybeSingle();
+
+    const {count:likes}=await db.from("likes")
+      .select("*",{count:"exact",head:true})
+      .eq("post_id",post.id);
+
+    const article=document.createElement("article");
+    article.className="card";
+
+    const head=document.createElement("div");
+    head.className="post-head";
+
+    const avatar=document.createElement("div");
+    avatar.className="avatar";
+    avatar.textContent=(profile?.username || "Z")[0].toUpperCase();
+
+    const info=document.createElement("div");
+    const name=document.createElement("div");
+    name.className="username";
+    name.textContent=profile?.username || "ZUNO Member";
+
+    const time=document.createElement("div");
+    time.className="time";
+    time.textContent=new Date(post.created_at).toLocaleString();
+
+    info.append(name,time);
+    head.append(avatar,info);
+
+    const content=document.createElement("p");
+    content.className="post-content";
+    content.textContent=post.content || "";
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+
+    const like=document.createElement("button");
+    like.textContent="♡ Like ("+(likes || 0)+")";
+    like.onclick=()=>toggleLike(post.id);
+
+    const comment=document.createElement("button");
+    comment.textContent="Comment";
+    comment.onclick=()=>addComment(post.id);
+
+    const share=document.createElement("button");
+    share.textContent="Share";
+    share.onclick=()=>sharePost(post.content);
+
+    actions.append(like,comment,share);
+    article.append(head,content,actions);
+
+    const {data:comments}=await db.from("comments")
+      .select("content").eq("post_id",post.id)
+      .order("created_at",{ascending:true});
+
+    if(comments){
+      comments.forEach(item=>{
+        const line=document.createElement("p");
+        line.className="comment-line";
+        line.textContent="💬 "+item.content;
+        article.append(line);
+      });
+    }
+
+    feed.append(article);
+  }
+}
+
+async function toggleLike(postId){
+  if(!currentUser)return alert("Log in to like posts.");
+
+  const {data:existing,error}=await db.from("likes")
+    .select("post_id").eq("post_id",postId)
+    .eq("user_id",currentUser.id).maybeSingle();
+
+  if(error){alert(error.message);return;}
+
+  const result=existing
+    ? await db.from("likes").delete()
+        .eq("post_id",postId).eq("user_id",currentUser.id)
+    : await db.from("likes").insert({
+        post_id:postId,user_id:currentUser.id
+      });
+
+  if(result.error){alert(result.error.message);return;}
+  await loadFeed();
+}
+
+async function addComment(postId){
+  if(!currentUser)return alert("Log in to comment.");
+
+  const content=prompt("Write your comment:");
+  if(!content || !content.trim())return;
+
+  const {error}=await db.from("comments").insert({
+    post_id:postId,
+    user_id:currentUser.id,
+    content:content.trim()
+  });
+
+  if(error){alert(error.message);return;}
+  await loadFeed();
+}
+
+async function sharePost(content){
+  try{
+    if(navigator.share){
+      await navigator.share({title:"ZUNO",text:content});
+    }else{
+      await navigator.clipboard.writeText(content);
+      alert("Post copied!");
+    }
+  }catch(error){
+    if(error.name!=="AbortError")alert("Sharing is unavailable on this device.");
+  }
+}
+
+(async function start(){
+  const {data}=await db.auth.getSession();
+  if(data.session){
+    await loadUser();
+  }else{
+    updateScreen();
+    await loadFeed();
+  }
+})();
+</script>
 </body>
 </html>
